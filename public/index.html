@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correio Curto — Encurtador de Links</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="selo" aria-hidden="true"><span>CC</span><small>1ª CLASSE</small></div>
+  <div>
+    <h1>Correio Curto</h1>
+    <p class="sub">Encurtador de links com carimbo de estatísticas — cada clique é uma entrega registrada.</p>
+  </div>
+  <div class="carimbo-resumo" id="resumo" hidden>carregando…</div>
+  <div class="remetente" id="remetente" hidden>
+    <span id="remetente-nome"></span>
+    <button type="button" id="btn-sair">Sair</button>
+  </div>
+</header>
+
+<main>
+  <section class="etiqueta auth" id="auth" aria-label="Entrar ou criar conta">
+    <h2 id="auth-titulo">Carteirinha do remetente <span class="tag">TRIAGEM</span></h2>
+    <p class="auth-texto">Cada conta tem as <strong>próprias remessas isoladas</strong> — links e
+      estatísticas só do dono. Senha guardada no servidor só com hash + salt (scrypt),
+      nunca em texto puro. Quem recebe um link curto clica sem precisar de conta.</p>
+    <form id="form-auth">
+      <label id="auth-nome-wrap" hidden>Nome
+        <input id="auth-nome" autocomplete="name" placeholder="Ex.: Victor">
+      </label>
+      <label>E-mail
+        <input id="auth-email" type="email" required autocomplete="email" placeholder="voce@exemplo.com">
+      </label>
+      <label>Senha
+        <input id="auth-senha" type="password" required minlength="8" autocomplete="current-password" placeholder="mínimo 8 caracteres">
+      </label>
+      <button type="submit" class="btn-carimbo" id="auth-submit">Entrar e ver minhas remessas</button>
+      <p class="erro" id="auth-erro" role="alert"></p>
+    </form>
+    <button type="button" class="auth-troca" id="auth-troca">Ainda não tenho conta — criar</button>
+  </section>
+
+  <div id="app" hidden>
+  <section class="etiqueta formulario">
+    <h2>Nova remessa <span class="tag">POSTAGEM</span></h2>
+    <form id="form-criar">
+      <label>URL de destino *
+        <input id="f-url" type="url" placeholder="https://exemplo.com/pagina-bem-comprida" required>
+      </label>
+      <div class="grade">
+        <label>Apelido (opcional)
+          <input id="f-alias" placeholder="ex.: promocao-junho" maxlength="40">
+        </label>
+        <label>Título (opcional)
+          <input id="f-title" placeholder="ex.: Campanha do Instagram" maxlength="120">
+        </label>
+        <label>Validade em dias
+          <input id="f-expires" type="number" min="1" max="3650" placeholder="sem validade">
+        </label>
+        <label>Limite de cliques
+          <input id="f-max" type="number" min="1" placeholder="sem limite">
+        </label>
+      </div>
+      <button type="submit" class="btn-carimbo">Carimbar e encurtar</button>
+      <p class="erro" id="form-erro" role="alert"></p>
+      <p class="sucesso" id="form-ok"></p>
+    </form>
+  </section>
+
+  <section class="barra">
+    <input id="busca" type="search" placeholder="Buscar por código, título ou URL…">
+    <select id="ordenar">
+      <option value="recent">Mais recentes</option>
+      <option value="clicks">Mais clicados</option>
+    </select>
+  </section>
+
+  <section id="lista" class="lista"></section>
+  <p id="vazio" class="vazio" hidden>Nenhuma remessa por aqui ainda. Posta o primeiro link ali em cima, mano.</p>
+  </div>
+</main>
+
+<footer>Correio Curto · Node + TypeScript, sem framework web · conta com senha em hash (scrypt + salt), links isolados por dono, dados em <code>data/links.json</code></footer>
+<script src="/app.js"></script>
+</body>
+</html>

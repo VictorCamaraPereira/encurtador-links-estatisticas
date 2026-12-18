@@ -1,0 +1,75 @@
+:root{
+  --kraft:#e8dcc3; --papel:#f7f1de; --tinta:#26324a; --azul-correio:#1d4e89;
+  --vermelho-carimbo:#b3372c; --linha:#c9b98f; --verde:#2e6b46;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--tinta);
+  background:repeating-linear-gradient(45deg,#ded0ae 0 14px,#e8dcc3 14px 28px);min-height:100vh}
+.topo{display:flex;gap:18px;align-items:center;padding:22px 28px;background:var(--papel);
+  border-bottom:6px double var(--azul-correio);flex-wrap:wrap}
+.selo{width:84px;height:100px;background:var(--azul-correio);color:#fff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;transform:rotate(-3deg);
+  border:4px dashed #fff;outline:3px solid var(--azul-correio);font-family:'Courier New',monospace}
+.selo span{font-size:34px;font-weight:bold}.selo small{letter-spacing:2px;font-size:10px}
+h1{margin:0;font-size:38px;letter-spacing:.5px;color:var(--azul-correio)}
+.sub{margin:4px 0 0;font-style:italic}
+.carimbo-resumo{margin-left:auto;font-family:'Courier New',monospace;font-weight:bold;color:var(--vermelho-carimbo);
+  border:3px solid var(--vermelho-carimbo);border-radius:6px;padding:10px 14px;transform:rotate(2deg);
+  text-transform:uppercase;font-size:13px;background:rgba(255,255,255,.45);text-align:center}
+main{max-width:1060px;margin:26px auto;padding:0 18px 30px}
+.etiqueta{background:var(--papel);border:2px solid var(--linha);border-radius:4px;padding:20px 22px;
+  box-shadow:4px 5px 0 rgba(38,50,74,.18);position:relative}
+.etiqueta::before{content:"";position:absolute;inset:6px;border:1.5px dashed var(--linha);pointer-events:none}
+h2{margin:0 0 14px;font-size:22px;color:var(--azul-correio)}
+.tag{font-family:'Courier New',monospace;font-size:11px;background:var(--vermelho-carimbo);color:#fff;
+  padding:2px 8px;border-radius:3px;vertical-align:middle;letter-spacing:2px}
+label{display:block;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px}
+input,select{width:100%;margin-top:5px;padding:10px 12px;font-size:16px;font-family:'Courier New',monospace;
+  background:#fffdf4;border:1.5px solid var(--linha);border-radius:3px;color:var(--tinta)}
+input:focus,select:focus{outline:2px solid var(--azul-correio)}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.btn-carimbo{font-family:'Courier New',monospace;font-weight:bold;font-size:16px;letter-spacing:1px;
+  background:var(--vermelho-carimbo);color:#fff;border:3px double #fff;outline:2px solid var(--vermelho-carimbo);
+  padding:12px 22px;cursor:pointer;border-radius:4px;text-transform:uppercase}
+.btn-carimbo:hover{transform:rotate(-1deg) scale(1.02)}
+.erro{color:var(--vermelho-carimbo);font-weight:bold;min-height:1em}
+.sucesso{color:var(--verde);font-weight:bold;font-family:'Courier New',monospace}
+.barra{display:flex;gap:12px;margin:24px 0 14px}.barra select{width:210px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.cartao{background:var(--papel);border:2px solid var(--linha);padding:16px 18px;position:relative;
+  box-shadow:3px 4px 0 rgba(38,50,74,.15)}
+.cartao.inativo{opacity:.55}
+.cartao .codigo{font-family:'Courier New',monospace;font-size:21px;font-weight:bold;color:var(--azul-correio);word-break:break-all}
+.cartao .titulo{font-style:italic;margin:2px 0}
+.cartao .destino{font-size:13px;word-break:break-all;color:#5a6478}
+.demo{position:absolute;top:10px;right:12px;font-family:'Courier New',monospace;font-size:10px;
+  color:var(--vermelho-carimbo);border:2px solid var(--vermelho-carimbo);padding:1px 6px;transform:rotate(4deg);letter-spacing:1px}
+.numeros{display:flex;gap:16px;margin:12px 0;font-family:'Courier New',monospace}
+.numeros b{font-size:24px;display:block;color:var(--vermelho-carimbo)}
+.numeros span{font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.barras{display:flex;align-items:flex-end;gap:5px;height:56px;border-bottom:2px solid var(--linha);margin:8px 0 4px}
+.barras div{flex:1;background:var(--azul-correio);min-height:3px;position:relative}
+.barras div:hover{background:var(--vermelho-carimbo)}
+.legenda{font-size:11px;font-family:'Courier New',monospace;color:#5a6478}
+.origens{font-size:13px;margin:8px 0;padding-left:18px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acoes button,.acoes a{font-family:'Courier New',monospace;font-size:13px;font-weight:bold;cursor:pointer;
+  background:#fffdf4;border:1.5px solid var(--azul-correio);color:var(--azul-correio);
+  padding:6px 10px;border-radius:3px;text-decoration:none}
+.acoes button:hover,.acoes a:hover{background:var(--azul-correio);color:#fff}
+.acoes .perigo{border-color:var(--vermelho-carimbo);color:var(--vermelho-carimbo)}
+.acoes .perigo:hover{background:var(--vermelho-carimbo);color:#fff}
+.vazio{text-align:center;font-style:italic;font-size:18px}
+footer{text-align:center;padding:18px;font-size:13px;font-style:italic}
+@media(max-width:640px){h1{font-size:28px}.carimbo-resumo{margin-left:0}}
+
+/* --- conta + login: carteirinha do remetente --- */
+.auth{max-width:560px;margin:0 auto}
+.auth-texto{font-style:italic;line-height:1.55}
+.auth-troca{margin-top:6px;background:none;border:none;cursor:pointer;font-family:'Courier New',monospace;
+  font-weight:bold;color:var(--azul-correio);text-decoration:underline;font-size:14px;padding:0}
+.remetente{display:flex;align-items:center;gap:12px;font-family:'Courier New',monospace;font-weight:bold;
+  color:var(--azul-correio);border:2px dashed var(--azul-correio);border-radius:6px;padding:9px 14px;
+  background:rgba(255,255,255,.45);transform:rotate(-1deg)}
+.remetente button{font-family:'Courier New',monospace;font-weight:bold;cursor:pointer;background:var(--vermelho-carimbo);
+  color:#fff;border:none;border-radius:3px;padding:6px 14px;text-transform:uppercase;letter-spacing:1px}
