@@ -1,6 +1,6 @@
 # Correio Curto — Encurtador de Links com Estatísticas
 
-Encurtador de links completo em **Node.js + TypeScript**, sem framework web (só o módulo `http` nativo). Identidade visual de **etiqueta de correio/encomenda**: papel kraft, selo, carimbo vermelho e azul de correio.
+Encurtador de links em **Node.js + TypeScript**, sem framework web: usa só o módulo `http` nativo. O visual segue o tema de etiqueta de correio/encomenda, com papel kraft, selo e carimbos vermelho e azul.
 
 ## Como rodar
 
@@ -10,29 +10,19 @@ npm start        # compila e sobe em http://localhost:4101
 npm test         # compila + roda os 57 testes (node:test)
 ```
 
-Variáveis opcionais: `PORT` (padrão 4101), `DATA_FILE` (padrão `data/links.json`), `SEED_DEMO=0` (não cria os 3 links de demonstração).
+Variáveis opcionais: `PORT` (padrão 4101), `DATA_FILE` (padrão `data/links.json`) e `SEED_DEMO=0` (não cria os 3 links de demonstração).
 
-## Funcionalidades
+## O que faz
 
-- Criar link curto com código automático (6 caracteres) ou **apelido personalizado**
-- **Validade em dias** e **limite de cliques** opcionais
-- Redirecionamento 302 em `/r/:codigo`, registrando cada clique
-- Estatísticas por link: total, cliques hoje, gráfico dos últimos 7 dias, origens (referrer), aparelho/navegador/sistema, cliques restantes, estado (ativo/desativado/expirado/esgotado)
-- Buscar, ordenar (recentes/mais clicados), copiar, testar, desativar/reativar e apagar
-- **Conta + login no servidor**: senha com scrypt + salt (nunca texto puro),
-  sessão de 7 dias em cookie HttpOnly (no arquivo fica só o hash do token).
-  Cada conta só lista/vê/edita/apaga os **próprios links e estatísticas**;
-  link de outro dono responde 404. O `/r/:codigo` continua público pra quem clica.
-  Links demo/legados (pré-login) vão pra primeira conta criada.
-- Persistência em arquivo JSON local (`{users, sessions, links}`; lê o formato
-  antigo só-links); arquivo corrompido não derruba o servidor
-- **Na Vercel**: função serverless (`api/index.js` + rewrites) com os dados num
-  **Vercel Blob privado** conectado ao projeto (`encurtador-links-dados`, gru1;
-  token injetado pela Vercel, nada de credencial no código). Uma entidade por
-  blob (`correio/users|sessions|links/...`): cada requisição lê o estado,
-  roda a mesma lógica e grava só o diff antes de responder — conta, sessão,
-  links e estatísticas sobrevivem a deploy e cold start
-- Validação séria: só http/https, sem credenciais embutidas, apelido com formato e nomes reservados bloqueados
+- Cria link curto com código automático de 6 caracteres ou **apelido personalizado**
+- Aceita **validade em dias** e **limite de cliques**, os dois opcionais
+- Redireciona com 302 em `/r/:codigo` e registra cada clique
+- Mostra estatísticas por link: total, cliques de hoje, gráfico dos últimos 7 dias, origens (referrer), aparelho/navegador/sistema, cliques restantes e estado (ativo, desativado, expirado ou esgotado)
+- Permite buscar, ordenar (recentes ou mais clicados), copiar, testar, desativar/reativar e apagar
+- Tem **conta e login no servidor**: senha guardada com scrypt + salt, nunca em texto puro, e sessão de 7 dias em cookie HttpOnly (no arquivo fica só o hash do token). Cada conta só lista, vê, edita e apaga os **próprios links e estatísticas**; link de outro dono responde 404. O `/r/:codigo` continua público pra quem clica. Links demo/legados, de antes do login, vão pra primeira conta criada.
+- Local, os dados ficam em arquivo JSON (`{users, sessions, links}`; o formato antigo, só com links, também é lido). Arquivo corrompido não derruba o servidor.
+- **Na Vercel**, roda como função serverless (`api/index.js` + rewrites), com os dados num **Vercel Blob privado** conectado ao projeto (`encurtador-links-dados`, gru1; o token é injetado pela Vercel, sem credencial no código). É uma entidade por blob (`correio/users|sessions|links/...`): cada requisição lê o estado, roda a mesma lógica e grava só o que mudou antes de responder. Assim, conta, sessão, links e estatísticas sobrevivem a deploy e cold start.
+- Validação: só aceita http/https, sem credenciais embutidas na URL, e o apelido precisa seguir o formato definido, com nomes reservados bloqueados.
 
 ## API
 
@@ -51,7 +41,7 @@ Variáveis opcionais: `PORT` (padrão 4101), `DATA_FILE` (padrão `data/links.js
 | GET | `/api/resumo` | Totais só do dono logado |
 | GET | `/api/health` | Saúde do serviço |
 
-Rotas de links/resumo exigem login (401 sem sessão; também aceita `Authorization: Bearer <token>`). Erros voltam como `{ "erro": "mensagem" }` com status 400/401/404/409/410/413 conforme o caso.
+As rotas de links e resumo exigem login (401 sem sessão; também aceita `Authorization: Bearer <token>`). Os erros voltam como `{ "erro": "mensagem" }`, com status 400/401/404/409/410/413 conforme o caso.
 
 ## Estrutura
 
@@ -67,15 +57,8 @@ public/               front (HTML/CSS/JS puro)
 tests/                57 testes (inclui auth/isolamento e sobrevivência a nova instância)
 ```
 
-## Limitações honestas
+## Limitações
 
-- Auth é demonstração: sem recuperação de senha e sem rate-limit de login
-  (na Vercel vai por HTTPS e o cookie ganha `Secure`). Produção séria pede rate-limit.
-- Blob não é banco relacional: cada requisição lista/lê as entidades (ok pra
-  escala de portfólio, não pra milhões de links) e duas instâncias gravando a
-  MESMA entidade no mesmo instante = última escrita vence (dois cliques
-  simultâneos no mesmo link podem contar 1). Entidades diferentes não se
-  atropelam e requisições da mesma instância são serializadas. Escala de
-  verdade = Postgres. Se gravar no Blob falhar, a API responde 500 em vez de
-  fingir sucesso.
-- Estatística de aparelho/navegador é estimativa por user-agent.
+- A autenticação é de demonstração: não tem recuperação de senha nem rate-limit de login (na Vercel vai por HTTPS e o cookie ganha `Secure`). Pra produção de verdade, precisa de rate-limit.
+- Blob não é banco relacional: cada requisição lista e lê as entidades, o que funciona bem na escala de portfólio, mas não pra milhões de links. Se duas instâncias gravarem a mesma entidade no mesmo instante, a última escrita vence — dois cliques simultâneos no mesmo link podem contar como 1. Entidades diferentes não se atropelam, e as requisições da mesma instância são serializadas. Pra escala maior, o caminho é Postgres. Se a gravação no Blob falhar, a API responde 500 em vez de fingir sucesso.
+- A estatística de aparelho e navegador é uma estimativa feita a partir do user-agent.
